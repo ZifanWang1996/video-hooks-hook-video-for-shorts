@@ -130,6 +130,14 @@ export default {
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    if (env.SHIPSITE_ENVIRONMENT === "production" && (headers.get("Content-Type") ?? "").includes("text/html")) {
+      const manifest = await loadCspManifest(env, request.url);
+      if (Array.isArray(manifest?.reporting) && manifest.reporting.length) {
+        const sources = manifest.reporting.join(" ");
+        const policy = headers.get("Content-Security-Policy");
+        headers.set("Content-Security-Policy", `${policy}; connect-src 'self' blob: ${sources}; img-src 'self' data: blob: ${sources}`);
+      }
+    }
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");

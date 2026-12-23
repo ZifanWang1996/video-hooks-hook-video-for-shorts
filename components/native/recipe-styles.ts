@@ -27,7 +27,7 @@ export const recipeStyles = baseRecipe + `
 
 .library-intro h1{font-weight:600}
 .shorts-intro p{text-wrap:balance}
-.clip-tile[aria-pressed="true"]{background:#b8dacb;border-color:#0e302a;box-shadow:inset 0 0 0 1px #0e302a;font-weight:700}
+.clip-tile[aria-pressed="true"]{background:#0e302a;color:#fff;border-color:#0e302a;box-shadow:inset 0 0 0 1px #0e302a;font-weight:700}
 .clip-tile[aria-pressed="true"]:focus-visible{box-shadow:inset 0 0 0 1px #0e302a,0 0 0 5px #f1f6f4}
 .clip-filters select{appearance:none;padding-inline-end:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%230e302a' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
 .tool-reading{padding-block:56px;display:grid;gap:48px}.tool-reading article{display:grid;gap:48px}.tool-reading p{max-width:74ch}.tool-reading summary{cursor:pointer;padding-block:12px}.tool-reading a{display:inline-block;min-height:24px}

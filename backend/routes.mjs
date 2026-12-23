@@ -1,4 +1,5 @@
 import { contact } from './contact.mjs';
+import { events } from './events.mjs';
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 const error = (code, status) => json({ error: code }, status);
@@ -8,6 +9,7 @@ export function api(request, env) {
   const navigate = request.headers.get('accept')?.includes('text/html');
   const back = (path) => Response.redirect(new URL(path, url), 302);
   switch (route) {
+    case 'POST /api/_site/events': return events(request, env);
     case 'POST /api/_site/contact': return contact(request, env, url);
     case 'GET /api/auth/config': return json({ sign_in_ready: false });
     case 'GET /api/auth/google/start': return navigate ? back('/') : error('google_auth_not_configured', 409);

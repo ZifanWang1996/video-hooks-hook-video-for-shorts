@@ -85,6 +85,25 @@ async function collectHtmlFiles(directory, relativePath, out) {
   }
 }
 
+function analyticsReportingHosts(tags) {
+  const hosts = new Set();
+  if (tags?.ga4 || tags?.gtm) {
+    for (const host of ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com", "https://*.g.doubleclick.net", "https://www.google.com"]) hosts.add(host);
+  }
+  if (tags?.clarity) {
+    hosts.add("https://*.clarity.ms");
+    hosts.add("https://c.bing.com");
+  }
+  if (tags?.cloudflare) hosts.add("https://cloudflareinsights.com");
+  if (tags?.plausible?.domain && tags.plausible.src) {
+    try {
+      const url = new URL(tags.plausible.src);
+      if (url.protocol === "https:") hosts.add(url.origin);
+    } catch { /* An invalid script URL contributes no CSP source. */ }
+  }
+  return [...hosts].sort();
+}
+
 export async function buildCspManifest(distRoot, siteConfig, hostsFor) {
   const htmlFiles = [];
   await collectHtmlFiles(distRoot, "", htmlFiles);
@@ -102,7 +121,7 @@ export async function buildCspManifest(distRoot, siteConfig, hostsFor) {
   const sortedRoutes = Object.fromEntries(
     Object.entries(routes).sort(([left], [right]) => left.localeCompare(right, "en")),
   );
-  return { contract: CSP_MANIFEST_CONTRACT, hosts: hostsFor(siteConfig), routes: sortedRoutes };
+  return { contract: CSP_MANIFEST_CONTRACT, hosts: hostsFor(siteConfig), reporting: analyticsReportingHosts(siteConfig?.analyticsTags), routes: sortedRoutes };
 }
 
 async function main() {

@@ -52,34 +52,39 @@ export default function ClipLibrary({t}:{t:Strings}) {
 
 function Preview({clip,t}:{clip:typeof clips[number],t:Strings}) {
   const media = useRef<Partial<Record<Track,HTMLVideoElement>>>({});
-  const current = useRef<Track>('original');
-  const sequence = useRef(false);
-  const resume = useRef(false);
-  const [paired,setPaired] = useState(false);
+  const [active,setActive] = useState(false);
   const [state,setState] = useState({original:'idle',crop:'idle'});
   const [notice,setNotice] = useState('');
   const [buffer,setBuffer] = useState<Partial<Record<Track,number>>>({});
   const phase = (track:Track,value:string) => setState(p=>({...p,[track]:value}));
-  function stop() {sequence.current=false;setPaired(false);}
+  function stop() {
+    for (const video of Object.values(media.current)) video.pause();
+    setActive(false);
+  }
   function play(track:Track) {
-    current.current=track;phase(track,'loading');
-    void media.current[track]?.play().catch(error=>{if(error?.name!=='AbortError'){phase(track,'error');stop();}});
+    const video = media.current[track];
+    if (!video) return;
+    phase(track,'loading');
+    void video.play().catch(error=>{if(error?.name!=='AbortError'){stop();phase(track,'error');}});
   }
   function toggle() {
-    if(sequence.current){stop();resume.current=true;media.current[current.current]?.pause();phase(current.current,'paused');return;}
-    if(!resume.current){for(const video of Object.values(media.current)) video.currentTime=0;current.current='original';}
-    sequence.current=true;setPaired(true);play(current.current);
+    if(Object.values(media.current).some(video=>!video.paused&&!video.ended)){stop();return;}
+    if(Object.values(media.current).some(video=>video.ended)) {
+      for(const video of Object.values(media.current)) video.currentTime=0;
+    }
+    setActive(true);
+    for(const track of tracks) play(track);
   }
   return <div className="clip-preview">
     <div className="clip-frames">{tracks.map(track=><figure key={track}>
       <figcaption>{t[track]}</figcaption>
-      <video ref={node=>{if(node) media.current[track]=node;else delete media.current[track];}} src={clip[track]} poster={track==='crop'?clip.poster:undefined} controls playsInline preload="none" aria-label={t[track]} data-preview={track} data-state={state[track]}
-        onPlay={()=>{if(sequence.current&&current.current!==track){resume.current=false;stop();}media.current[track==='original'?'crop':'original']?.pause();}}
+      <video ref={node=>{if(node) media.current[track]=node;else delete media.current[track];}} src={clip[track]} poster={track==='crop'?clip.poster:undefined} controls muted={track==='crop'} playsInline preload="none" aria-label={t[track]} data-preview={track} data-state={state[track]}
+        onPlay={()=>setActive(true)}
         onPlaying={()=>phase(track,'playing')}
-        onPause={e=>{phase(track,'paused');if(!e.currentTarget.ended&&sequence.current&&current.current===track){resume.current=true;stop();}}}
+        onPause={e=>{phase(track,'paused');if(!e.currentTarget.ended) stop();}}
         onWaiting={e=>{if(!e.currentTarget.paused)phase(track,'loading');}}
         onProgress={e=>{const v=e.currentTarget;if(v.buffered.length&&Number.isFinite(v.duration)&&v.duration>0){const value=Math.min(1,v.buffered.end(v.buffered.length-1)/v.duration);setBuffer(p=>({...p,[track]:value}));}}}
-        onEnded={()=>{phase(track,'paused');if(sequence.current&&track==='original')play('crop');else{resume.current=false;stop();}}}
+        onEnded={()=>{phase(track,'paused');setActive(Object.values(media.current).some(video=>!video.paused&&!video.ended));}}
         onError={()=>{phase(track,'error');stop();}}/>
       {state[track]==='loading'&&<div role="status"><p>{t.loading}</p><progress max={1} value={buffer[track]} aria-label={t.loading}/></div>}
       {state[track]==='error'&&<div><p role="status">{t.error}</p><button type="button" onClick={()=>{media.current[track]?.load();play(track);}}>{t.retry}</button></div>}
@@ -87,7 +92,7 @@ function Preview({clip,t}:{clip:typeof clips[number],t:Strings}) {
     <div className="clip-details"><h3>{clip.title}</h3>
       <dl><div><dt>{t.format}</dt><dd>MP4</dd></div><div><dt>{t.duration}</dt><dd>{clip.seconds.toFixed(2)} s</dd></div><div><dt>{t.dimensions}</dt><dd>{clip.width} × {clip.height}</dd></div><div><dt>{t.size}</dt><dd>{new Intl.NumberFormat('en').format(clip.bytes)} {t.bytes}</dd></div><div><dt>{t.cut}</dt><dd>{clip.cut.toFixed(2)} s</dd></div></dl>
       <p>{clip.creator&&<>{clip.creator}<br/></>}<a href={clip.source}>{t.source}: {clip.license}</a></p>
-      <div className="clip-actions"><button type="button" onClick={toggle}>{paired?t.pause:t.play}</button><a className="clip-download" href={clip.crop} download onClick={()=>setNotice(t.started)}>{t.download}</a><button className="clip-link" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setNotice(t.copied);}catch{setNotice(t.copyError);}}}>{t.copy}</button></div>
+      <div className="clip-actions"><button type="button" onClick={toggle}>{active?t.pause:t.play}</button><a className="clip-download" href={clip.crop} download onClick={()=>setNotice(t.started)}>{t.download}</a><button className="clip-link" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setNotice(t.copied);}catch{setNotice(t.copyError);}}}>{t.copy}</button></div>
       <p role="status">{notice}</p>
     </div>
   </div>;
