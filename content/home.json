@@ -1,0 +1,82 @@
+{
+  "title": "Video Hooks: Free Opening Clips for Vertical Edits",
+  "description": "Find free video hooks by action. Compare the original with the vertical crop and take the opening shot into your edit.",
+  "h1": "Video Hooks for Your Next Opening",
+  "heroText": "Find video hooks for the first shot of your edit. Single clips are free, with no sign-up or watermark.",
+  "ctas": [
+    {
+      "label": "Find an opening clip",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "How the clip library works",
+      "href": "/about/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "choose-a-clip",
+      "title": "Search by action",
+      "body": "Start with what should move on screen, rather than the subject of the whole project. Search for that subject or narrow the library by action. For a cold open, look for a shot a viewer can understand without hearing the setup.",
+      "items": [
+        {
+          "title": "A slow reveal",
+          "body": "Try fern for a quiet change in shape before a close-up. The example source is a [resurrection fern timelapse by Sofie Gold](https://commons.wikimedia.org/wiki/File:Pleopeltis_polypodioides_water_absorption_timelapse.webm) (source checked December 4, 2026)."
+        },
+        {
+          "title": "A useful fallback",
+          "body": "If a specific query has no matches, drop the setting and keep the action. For transition clips, the movement often matters more than whether the two shots share a location."
+        }
+      ]
+    },
+    {
+      "id": "preview-and-download",
+      "title": "See the delivered frame",
+      "body": "Play the original and the fixed 9:16 crop before you commit. Your MP4 download is the exact crop you previewed. For a closer look at the join, [check the cut for Shorts](/hook-video-for-shorts/).",
+      "steps": [
+        {
+          "title": "Use the original for context",
+          "body": "Notice what the wide shot tells you about the scene. If that context is necessary to follow the action, check whether it survives in the narrow frame."
+        },
+        {
+          "title": "Keep the file you judged",
+          "body": "Download the chosen shot when it fits. If playback stops before the deciding moment, retry before choosing; a still frame can hide how the subject moves near the edges."
+        }
+      ]
+    },
+    {
+      "id": "reuse-and-limits",
+      "title": "Check the source",
+      "body": "Read the source credit before using a clip in a client project. The original license sets the reuse terms. If it requires attribution in the finished video, pass that wording to whoever handles delivery.",
+      "items": [
+        {
+          "title": "Keep a project record",
+          "body": "Save the creator name, source link and license together. If several people touch the edit, put that note where the person delivering the final cut can find it."
+        },
+        {
+          "title": "Plan a batch",
+          "body": "For recurring edits, see [plans for themed clip packs](/pricing/) with cut notes and source lists."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Find your first shot",
+      "body": "Find an opening clip for the footage you already have."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Video Hooks",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser"
+      }
+    ]
+  }
+}

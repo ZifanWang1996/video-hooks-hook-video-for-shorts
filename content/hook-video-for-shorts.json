@@ -1,0 +1,153 @@
+{
+  "title": "Hook Video for Shorts: Check the Cut | Video Hooks",
+  "description": "Choose a hook video for Shorts by checking its vertical framing and cut point before adding the clip to your timeline.",
+  "h1": "Hook Video for Shorts",
+  "heroText": "A hook video for Shorts needs to fit the frame and lead into your next shot. Compare the original and the fixed 9:16 crop here, then take the previewed MP4 into your edit.",
+  "ctas": [
+    {
+      "label": "Find a shot for my cut",
+      "href": "/hook-video-for-shorts/#tool",
+      "primary": true
+    },
+    {
+      "label": "Browse more opening clips",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "framing",
+      "title": "Check the vertical framing",
+      "body": "Watch the whole crop at phone size. Judge the smallest detail a viewer needs to see to understand why this shot opens the edit.",
+      "steps": [
+        {
+          "title": "Track the subject",
+          "body": "Follow the subject from the first frame to the last. A hand can start inside the crop and disappear just when it reaches the object that gives the shot its meaning."
+        },
+        {
+          "title": "Check space for text",
+          "body": "If your first caption goes over the clip, picture it in its usual position. Look for a quiet area that stays clear at the busiest moment, not just in the thumbnail."
+        },
+        {
+          "title": "Check the adjoining shot",
+          "body": "Pause your own footage on its opening frame. Compare subject size and placement with the candidate: a tiny object at the edge followed by a centered close-up may make the viewer search twice."
+        }
+      ]
+    },
+    {
+      "id": "cut-examples",
+      "title": "Find the cut point",
+      "body": "Pick the frame where one shot hands off to the next. Try two versions against the same opening frame of your footage, changing only where the opener ends.",
+      "steps": [
+        {
+          "title": "Continue a movement",
+          "body": "If your footage begins with a hand moving right, try ending the opener on movement in the same direction. Play the join twice and see if your eye follows the action without a pause."
+        },
+        {
+          "title": "Answer a reveal",
+          "body": "The [resurrection fern example](https://commons.wikimedia.org/wiki/File:Pleopeltis_polypodioides_water_absorption_timelapse.webm) shows a fern absorbing water (source checked December 4, 2026). Try cutting after the leaves visibly change shape, then use your next shot to explain why."
+        },
+        {
+          "title": "Make contrast deliberate",
+          "body": "To move from a calm opening to a brisk demonstration, try a hard cut at the first meaningful action in your footage. Compare it with a version that leaves in the setup."
+        }
+      ]
+    },
+    {
+      "id": "editor-import",
+      "title": "Test the editor import",
+      "body": "Make the first test in a copy of the timeline. That lets you judge the join with the real footage without moving the clips in your delivery edit.",
+      "steps": [
+        {
+          "title": "Place the opening shot",
+          "body": "Import the downloaded file into your editor and place it immediately before the shot it leads into. Check the project is vertical and that its own scaling has not changed the framing."
+        },
+        {
+          "title": "Trim against the next frame",
+          "body": "Set the end of the opener to your chosen cut point. Advance frame by frame across the join to check for a sliver of unwanted footage or a gap between clips."
+        },
+        {
+          "title": "Listen through the join",
+          "body": "Play from the opener into the first line of speech. If the clip has sound that competes with the line, lower it or mute it in your editor and listen again."
+        },
+        {
+          "title": "Check the exported sample",
+          "body": "Export the opening portion and watch it away from the timeline. Keep the original download in your project folder so the editor can find the file when you reopen the project."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Find a shot for your cut",
+      "body": "Find a candidate for the shot that comes next."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I upload my next shot here?",
+      "answer": "No. Keep your footage in your editor. For more on what the site handles, see [how the clip library works](/about/)."
+    },
+    {
+      "question": "Where can I report a file that won’t open?",
+      "answer": "Use the [contact form](/contact/) and include the clip name, your editor and version, and the error message you saw."
+    },
+    {
+      "question": "How long should the opening shot be?",
+      "answer": "Use the shortest duration that makes the first action readable. If a viewer can tell what changed well before the clip ends, test removing the tail rather than speeding up the whole shot."
+    },
+    {
+      "question": "Can I use an opener after the first shot?",
+      "answer": "Yes. Try it between two beats if your first shot already establishes the subject. For example, insert a brief detail shot between a question on camera and a demonstration of the answer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Video Hooks",
+        "url": "https://site.example/hook-video-for-shorts/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I upload my next shot here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Keep your footage in your editor. For more on what the site handles, see how the clip library works."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I report a file that won’t open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form and include the clip name, your editor and version, and the error message you saw."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should the opening shot be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the shortest duration that makes the first action readable. If a viewer can tell what changed well before the clip ends, test removing the tail rather than speeding up the whole shot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use an opener after the first shot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Try it between two beats if your first shot already establishes the subject. For example, insert a brief detail shot between a question on camera and a demonstration of the answer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

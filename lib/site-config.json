@@ -1,0 +1,1037 @@
+{
+  "title": "Video Hooks — Preview and Download Opening Clips",
+  "description": "Find a real opening clip, preview the vertical crop, and download the same MP4 for your edit.",
+  "brandName": "Video Hooks",
+  "domain": "video-hooks-hook-video-for-shorts.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Video Hooks: Free Opening Clips for Vertical Edits",
+      "description": "Find free video hooks by action. Compare the original with the vertical crop and take the opening shot into your edit.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Video Hooks",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "01f7b682a410c9648e72167a8201ff50249a14cf009a489b02f78f26a4a36874",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:3b3d45e71454c1e29c3c375706c49ca95aa3c166b4783d25de445011c3eaaba2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/hook-video-for-shorts/",
+      "contentKey": "hook-video-for-shorts",
+      "title": "Hook Video for Shorts: Check the Cut | Video Hooks",
+      "description": "Choose a hook video for Shorts by checking its vertical framing and cut point before adding the clip to your timeline.",
+      "index": true,
+      "canonical": "/hook-video-for-shorts/",
+      "navLabel": "Hook Video for Shorts",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hook-video-for-shorts/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a44914dbeb84c9bae42ad94416413c5c8dbd32f80c6c68fb38bef96afdae30a1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6beeeef5604571d25ab013abd4de1a0b74975dcadc54d783edd6445fdc3999ac",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Video Hooks: The Clip Library",
+      "description": "Find out how opening clips are selected and how to request a source credit correction.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1a4c0161b3330b3bdf786731f9866e2e4112b0686c28f77c24f630ef54746948",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e4363fc0f2b175bbd660fc46d73b3e441260a461f9a4d3473c66f83af8f7fd1a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Video Hooks Privacy Notice",
+      "description": "See what information is involved when you browse clips, write to the site or buy a subscription.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "83bd74a429bfd84b3e6d9b26b5e0d7fe98e807a8c75042e6fb51e066ccfed947",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8e79c14e56f7d2478e5431b6929dde6a0dfa225084c16ef21f97b7fbef82e6c2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Video Hooks: Pricing for Clip Packs",
+      "description": "Compare free library access and two subscriptions for hand-picked themed clip packs, with monthly and annual billing.",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "021cbf86e59ac218a40cd19bb4c17df8eed14fff4441e44ce270d02480821031",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:ea00be18594af9e7c61238d3b044789710fc7d1d5df0cb40febccef12bcdcd48",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Video Hooks: Terms of Use",
+      "description": "Read the terms for using the clip library and purchasing a clip pack subscription.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b7ba71054db4189f0ac96eca49d65922cd013cd52f73b52a2544e67d2f9c7c5b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3ed42715e1ab410df0d72ad168f559089c905a12aa9ad077403432770a6dc87e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Video Hooks: Refund Requests",
+      "description": "Find out what to include when you ask us to review a clip pack subscription charge.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "441ce916beb21457228f3d20ac15d4db19e4f938f7ca474c2dd93f896b61150a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:915b1b30e991f0223730c6a0445b8dd9ea41d60e5064468a892161b30ed3ab58",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Video Hooks: Contact",
+      "description": "Report a playback or download issue, correct a clip credit or ask about your subscription.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d9fd9c27c242a40259451fea29a8b95685372a9f5f247f4238c57e6a87b55f40",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:17c13549c3559deb263c2ddbcd3ce4e33e53d65ec54d0338dae9b8db0ac87eac",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Video Hooks",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Hook Video for Shorts",
+      "href": "/hook-video-for-shorts/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f1f6f4",
+    "surface": "#e2eee8",
+    "text": "#102e28",
+    "accent": "#126148",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.37,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1280,
+    "colors": {
+      "background": "#f1f6f4",
+      "surface": "#e2eee8",
+      "text": "#102e28",
+      "accent": "#126148",
+      "secondary": "#12423b",
+      "gradient": {
+        "angle": 150,
+        "from": "#d6e4df",
+        "to": "#aec9c0"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Teko', sans-serif"
+    },
+    "variantDefaults": {
+      "tool": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1,
+        "section": 1.1
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.7,
+        "ease": "ease-out"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Video Hooks for Your Next Opening",
+      "lede": "Find video hooks for the first shot of your edit. Single clips are free, with no sign-up or watermark."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "variant": "5:7；左侧冻结开场标题、导语和文字锚点，右侧同一工作台；关于链接在工作台后",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead",
+              "span": 5
+            },
+            {
+              "type": "tool",
+              "variant": "同底边双框，竖框边上就是交付；容器 id 为 tool",
+              "span": 7,
+              "capability": "clip-library"
+            }
+          ]
+        },
+        {
+          "type": "rail",
+          "variant": "三项编辑判断各有内嵌扫读锚点",
+          "children": [
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "choose-a-clip"
+                },
+                {
+                  "type": "media",
+                  "source": "choose-a-clip"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "preview-and-download"
+                },
+                {
+                  "type": "media",
+                  "source": "preview-and-download"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "reuse-and-limits"
+                },
+                {
+                  "type": "media",
+                  "source": "reuse-and-limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "唯一动作 Find an opening clip，链接 /#tool",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/hook-video-for-shorts/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "默认竖屏可用目录和接点说明，先选片再显示成片",
+            "capability": "clip-library"
+          },
+          {
+            "type": "steps",
+            "source": "framing"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "cut-examples"
+              },
+              {
+                "type": "media",
+                "source": "cut-examples"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "editor-import"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "selection"
+              },
+              {
+                "type": "media",
+                "source": "selection"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "preview-method"
+          },
+          {
+            "type": "actions",
+            "source": "owner-and-credits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "variant": "三个档位，账期切换在卡组上，真实结账在卡内",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "checkout-note"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "browsing"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "billing-data"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "reuse"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "review"
+          },
+          {
+            "type": "prose",
+            "source": "renewal"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "站点联系表单与原位发送回执"
+          },
+          {
+            "type": "prose",
+            "source": "clip-support"
+          },
+          {
+            "type": "prose",
+            "source": "account-support"
+          },
+          {
+            "type": "prose",
+            "source": "other-editors"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "5:7；左侧冻结开场标题、导语和文字锚点，右侧同一工作台；关于链接在工作台后",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead",
+                "span": 5
+              },
+              {
+                "type": "tool",
+                "variant": "同底边双框，竖框边上就是交付；容器 id 为 tool",
+                "span": 7,
+                "capability": "clip-library"
+              }
+            ]
+          },
+          {
+            "type": "rail",
+            "variant": "三项编辑判断各有内嵌扫读锚点",
+            "children": [
+              {
+                "type": "group",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "choose-a-clip"
+                  },
+                  {
+                    "type": "media",
+                    "source": "choose-a-clip"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "preview-and-download"
+                  },
+                  {
+                    "type": "media",
+                    "source": "preview-and-download"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "reuse-and-limits"
+                  },
+                  {
+                    "type": "media",
+                    "source": "reuse-and-limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "唯一动作 Find an opening clip，链接 /#tool",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "clip-library",
+      "title": "Find an opening clip",
+      "jtbd": "Given a search query or action filter and a selected library clip, return matching clips, play the selected clip's original and fixed 9:16 crop, and download the exact previewed 9:16 MP4.",
+      "inputs": [
+        {
+          "id": "query",
+          "kind": "text",
+          "label": "Search clips",
+          "placeholder": "Try reveal or bounce"
+        },
+        {
+          "id": "action",
+          "kind": "select",
+          "label": "Action",
+          "options": [
+            {
+              "value": "all",
+              "label": "All actions"
+            },
+            {
+              "value": "reveal",
+              "label": "Reveal"
+            },
+            {
+              "value": "impact",
+              "label": "Impact"
+            },
+            {
+              "value": "motion",
+              "label": "Motion"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Matching clips and vertical MP4",
+        "description": "匹配项用 data-clip，原画及裁后使用 data-preview=original 和 data-preview=crop 并报告 data-state；播放顺序为原画再成片，不混播；两轨播放时同键显示 Pause both previews；暂停只停当前帧，继续从原位播放。下载与成片使用同一源文件。列尺寸、时长、文件大小、接点、出处和许可。"
+      },
+      "acceptance": [
+        {
+          "id": "fern-preview-and-save",
+          "given": {
+            "query": "fern",
+            "action": "all"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Sofie Gold"
+            }
+          ],
+          "actions": [
+            {
+              "do": "assert-count",
+              "target": "[data-clip]",
+              "min": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-clip]",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "Play both previews"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-preview=original]",
+              "attr": "data-state",
+              "value": "playing",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-preview=crop]",
+              "attr": "data-state",
+              "value": "playing",
+              "timeoutMs": 20000
+            },
+            {
+              "do": "click",
+              "target": "Pause both previews"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-preview=crop]",
+              "attr": "data-state",
+              "equals": "paused"
+            },
+            {
+              "do": "download",
+              "target": "Download 9:16 MP4",
+              "minBytes": 1024,
+              "type": "mp4"
+            }
+          ]
+        },
+        {
+          "id": "no-match",
+          "given": {
+            "query": "zzqnohookzzq",
+            "action": "all"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No matching clips"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "本地目录在浏览器中匹配，不发送检索词给第三方；选中的原画与成片从本站加载。分享网址包含查询和片段编号。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Given a search query or action filter and a selected library clip, return matching clips, play the selected clip's original and fixed 9:16 crop, and download the exact previewed 9:16 MP4."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "d2f36ed3fbabf2e80f8889d53e443fb481bd71f2d4ba9d4f681cfa8df045433c",
+  "assetPlan": [
+    {
+      "path": "/images/opening-frame.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "An editor at a video workstation",
+      "source": "https://images.pexels.com/photos/11063289/pexels-photo-11063289.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/computer-and-a-laptop-with-editing-software-11063289/",
+      "license": "pexels-license",
+      "attribution": "Amar Preciado via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/action-change.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "A wave breaking toward the shore",
+      "source": "https://images.pexels.com/photos/27063410/pexels-photo-27063410.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/waves-hitting-sand-on-sea-shore-27063410/",
+      "license": "pexels-license",
+      "attribution": "Vika Glitter via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "choose-a-clip",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/frame-boundaries.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "A lighthouse with open sea around it",
+      "source": "https://images.pexels.com/photos/36099426/pexels-photo-36099426.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/black-and-white-seascape-with-distant-lighthouse-36099426/",
+      "license": "pexels-license",
+      "attribution": "Allan Van Gasbeck via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "preview-and-download",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/source-slate.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "A clapperboard held during filming",
+      "source": "https://images.pexels.com/photos/19224454/pexels-photo-19224454.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/hands-holding-clapperboard-19224454/",
+      "license": "pexels-license",
+      "attribution": "Erik Uruci via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "reuse-and-limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/themed-collections.svg",
+      "subject": "Hand-picked themed packs",
+      "purpose": "",
+      "alt": "Hand-picked themed packs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "themed-collections",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#f1f6f4;--surface:#e2eee8;--text:#102e28;--accent:#126148;--secondary:#12423b;--edge:#507069;--font:'Public Sans',sans-serif;--heading-font:'Teko',sans-serif;--gutter:clamp(16px,4vw,48px)}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:16px/1.55 var(--font)}.container{width:min(calc(100% - 2 * var(--gutter)),1280px);margin-inline:auto}.stage{background:var(--secondary);color:var(--background)}.tool{color:var(--text);background:var(--surface);border-radius:12px;padding:clamp(16px,3vw,32px);min-width:0}h1,h2,h3,.lead{text-wrap:balance}h1,h2,h3{font-family:var(--heading-font);line-height:1}h1{font-size:clamp(44px,5vw,64px);margin:0 0 12px}h2{font-size:32px}h3{font-size:22px}p,li,figcaption{text-wrap:pretty;overflow-wrap:anywhere}p{max-width:72ch}button,input,select{font:inherit;min-height:48px;border-radius:6px;border:1px solid var(--edge);padding:8px 12px;max-width:100%;color:var(--text);background:var(--background)}button{cursor:pointer}.primary{background:var(--accent);color:white;font-weight:700}button:hover,input:hover,select:hover{background:#d0e6dc}.primary:hover{background:#104d3d}button:active{background:#9cc9b5;transform:translateY(2px)}.primary:active{background:#103b32}:focus-visible{outline:3px solid #102e28;outline-offset:2px;box-shadow:0 0 0 5px #f1f6f4}button:disabled,button[aria-disabled=true]{background:#d7e1dd;color:#52645e}img,video{max-width:100%;display:block}a{color:inherit;text-underline-offset:3px}.section{padding-block:48px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "clip-library"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Teko:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/opening-frame.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Library",
+      "links": [
+        {
+          "label": "Video Hooks",
+          "href": "/"
+        },
+        {
+          "label": "Hook Video for Shorts",
+          "href": "/hook-video-for-shorts/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Video Hooks is an independent clip library run by its owner.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-55TPJM22NZ"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T17:26:22.393Z",
+  "assets": {
+    "/images/action-change.jpg": {
+      "path": "/images/action-change.jpg",
+      "width": 1880,
+      "height": 1250,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#77858d",
+        "#778b95",
+        "#6a828a",
+        "#8d9398",
+        "#969ea6"
+      ],
+      "contentDescription": "A blue-green wave breaks toward a sandy shore, with white foam spreading across the wet sand.",
+      "subjectTags": [
+        "wave",
+        "ocean",
+        "surf",
+        "foam",
+        "beach"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 91,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T17:26:22.393Z",
+      "sourceEtag": "836c5841748aff8da98dd953fb522164"
+    },
+    "/images/frame-boundaries.jpg": {
+      "path": "/images/frame-boundaries.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d9d9d8",
+        "#c7c7c6",
+        "#595755",
+        "#9a9997",
+        "#7d7c79"
+      ],
+      "contentDescription": "A distant lighthouse stands on the horizon beyond a low rocky outcrop, with open water on both sides beneath a cloudy sky. The image is in black and white.",
+      "subjectTags": [
+        "lighthouse",
+        "seascape",
+        "rocks",
+        "clouds",
+        "black and white"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T17:26:22.393Z",
+      "sourceEtag": "537df868b340202e3d98d27d1a606c56"
+    },
+    "/images/opening-frame.png": {
+      "path": "/images/opening-frame.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#260703",
+        "#370a08",
+        "#63312a",
+        "#491415",
+        "#3a151c"
+      ],
+      "contentDescription": "A monitor displays a video editing timeline on a red-lit desk with a laptop, keyboard, and microphone.",
+      "subjectTags": [
+        "video editing",
+        "timeline",
+        "workstation",
+        "monitor",
+        "microphone"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T17:26:22.393Z",
+      "sourceEtag": "01fca58cbc3ccc9082a6613077e9dea7"
+    },
+    "/images/source-slate.jpg": {
+      "path": "/images/source-slate.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#97b6bb",
+        "#6a7a76",
+        "#3b433c",
+        "#353a34",
+        "#89a6a9"
+      ],
+      "contentDescription": "Two hands hold an open clapperboard with multicolored stripes and handwritten production details against a blurred outdoor background.",
+      "subjectTags": [
+        "clapperboard",
+        "filming",
+        "film production",
+        "hands"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 94,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T17:26:22.393Z",
+      "sourceEtag": "9aea0ecc15be7c1d3130298d4250d9ce"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-04T17:26:22.393Z"
+  }
+}
