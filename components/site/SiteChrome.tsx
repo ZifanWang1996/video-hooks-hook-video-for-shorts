@@ -9,13 +9,15 @@ export function SiteHeader({config, currentPath}: {config: SiteConfig; currentPa
   const pathname = usePathname();
   const activePath = currentPath ?? pathname ?? '/';
   const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
-  const links = config.nav.map(({href,label}) => <a key={href} href={href} aria-current={normalize(href) === normalize(activePath) ? 'page' : undefined}>{label}</a>);
+  const links = (desktop = false) => config.nav
+    .filter(({href, label}) => !desktop || normalize(href) !== '/' || label !== config.brandName)
+    .map(({href,label}) => <a key={href} href={href} aria-current={normalize(href) === normalize(activePath) ? 'page' : undefined}>{label}</a>);
   return <>
     <a className="skip-link" href="#main-content">{t.skip}</a>
     <header className="site-header"><Container><div className="header-row">
       <a className="site-brand" href="/">{config.brandLogo && <img src={config.brandLogo} alt="" width={28} height={28}/>}<span>{config.brandName}</span></a>
-      <nav className="desktop-nav" aria-label={t.nav}>{links}</nav>
-      <details className="mobile-nav"><summary>{t.menu}</summary><nav aria-label={t.nav}>{links}</nav></details>
+      <nav className="desktop-nav" aria-label={t.nav}>{links(true)}</nav>
+      <details className="mobile-nav"><summary>{t.menu}</summary><nav aria-label={t.nav}>{links()}</nav></details>
     </div></Container></header>
   </>;
 }
