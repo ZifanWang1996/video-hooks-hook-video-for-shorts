@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {fixWebmDuration} from '@fix-webm-duration/fix';
+
 
 const sample='/clips/fern-original.mp4';
 function paint(canvas:HTMLCanvasElement,v:HTMLVideoElement,style:string,text:string,start:number,end:number){
@@ -48,7 +48,8 @@ export default function Opening(){
     function tick(){draw();if(!video.current!.paused)frame=requestAnimationFrame(tick);}
     tick();return ()=>cancelAnimationFrame(frame);
   },[playing,src,style,text,start,end]);
-  function reset(){video.current!.pause();setResult('');setError('');}
+  const [edited,setEdited]=useState(false);
+  function reset(){setEdited(true);video.current!.pause();setError('');}
   function replace(url:string){reset();setDuration(0);setTime(0);setSrc(url);if(url===src)video.current!.load();}
   async function toggle(){
     const v=video.current!;
@@ -60,7 +61,7 @@ export default function Opening(){
     reset();setBusy(true);setTime(0);
     const v=video.current!,c=canvas.current!;
     let stream:MediaStream|undefined,rec:MediaRecorder|undefined,dest:MediaStreamAudioDestinationNode|undefined;
-    let aborted=false;
+    let aborted=false, loading=false, timer=0;
     const onHide=()=>{if(document.hidden)cancel.current?.();};
     try{
       if(!audio.current){
@@ -69,6 +70,9 @@ export default function Opening(){
       }
       const {context,source}=audio.current;
       await context.resume();
+      loading=true;
+      const {Input,BlobSource,ALL_FORMATS,Conversion,Output,BufferTarget,WebMOutputFormat,Mp4OutputFormat}=await import('mediabunny');
+      loading=false;
       dest=context.createMediaStreamDestination();source.connect(dest);
       stream=c.captureStream(30);stream.addTrack(dest.stream.getAudioTracks()[0]);
       const mimeType=['video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
@@ -79,20 +83,41 @@ export default function Opening(){
         const fail=()=>reject(new Error('Recording interrupted'));
         cancel.current=()=>{aborted=true;fail();};
         document.addEventListener('visibilitychange',onHide);
+        timer=window.setTimeout(fail,15000+duration*1100);
         recorder.onerror=fail;recorder.onstop=()=>resolve();
-        v.onerror=fail;v.onended=()=>recorder.stop();
+        v.onerror=fail;v.onended=()=>{if(recorder.state==='recording')recorder.stop();else fail();};
         v.onseeked=()=>{
           v.onseeked=null;draw();
-          try{recorder.start();void v.play().catch(fail);}catch{fail();}
+          try{recorder.start();draw();void v.play().catch(fail);}catch{fail();}
         };
         v.currentTime=0;
       });
       if(!chunks.length || !v.ended)throw new Error();
       const blob=new Blob(chunks,{type:recorder.mimeType});
-      const output=blob.type.includes('webm')?await fixWebmDuration(blob,v.duration*1000,{logger:false}):blob;
-      setResult(URL.createObjectURL(output));setFormat(blob.type.includes('webm')?'webm':'mp4');
-    }catch{setError(aborted?'Export stopped. Keep this tab visible and retry.':'Could not record. Try a playable MP4 in a current Chrome or Safari browser.');}
+      // Remux the captured packets. Never use the source duration as container metadata.
+      const webm=blob.type.includes('webm');
+      const input=new Input({source:new BlobSource(blob),formats:ALL_FORMATS});
+      const target=new BufferTarget();
+      try{
+        const output=new Output({target,format:webm?new WebMOutputFormat():new Mp4OutputFormat()});
+        const conversion=await Conversion.init({input,output});
+        if(!conversion.isValid || conversion.discardedTracks.length)throw new Error();
+        await conversion.execute();
+      }finally{input.dispose();}
+      if(!target.buffer)throw new Error();
+      const file=new Blob([target.buffer],{type:webm?'video/webm':'video/mp4'});
+      const check=new Input({source:new BlobSource(file),formats:ALL_FORMATS});
+      try{
+        const track=await check.getPrimaryVideoTrack();
+        if(!track)throw new Error();
+        const first=await track.getFirstTimestamp(),last=await track.computeDuration();
+        if(aborted || !Number.isFinite(last-first) || Math.abs(first)>.15 || Math.abs(last-duration)>.18 || Math.abs(await check.computeDuration()-duration)>.2)throw new Error();
+      }finally{check.dispose();}
+      setResult(URL.createObjectURL(file));setEdited(false);setFormat(webm?'webm':'mp4');
+    }catch{setError(loading?'The video packaging script could not load. Check your connection and retry.':aborted?'Export stopped. Keep this tab visible and retry.':'Could not finish a complete recording. Keep this tab visible and retry in Chrome or Safari.');}
     finally{
+      window.clearTimeout(timer);
+      if(rec)rec.onstart=null;
       cancel.current=null;document.removeEventListener('visibilitychange',onHide);
       v.onended=v.onseeked=v.onerror=null;v.pause();
       if(rec?.state==='recording')rec.stop();
@@ -109,7 +134,7 @@ export default function Opening(){
     const v=video.current!;
     if(v.readyState>=2)ready(v);
   },[]);
-  return <section aria-label="Opening editor" className="ss-tool opening" data-tool="opening" data-state={busy?'working':result?'result':error?'error':'idle'}>
+  return <section aria-label="Opening editor" className="ss-tool opening" data-tool="opening" data-state={busy?'working':error?'error':result&&!edited?'result':'idle'}>
     <div className="ss-tool-body" data-split="">
       <div className="ss-tool-part opening-screen">
         <video hidden playsInline ref={video} src={src} preload="auto" onLoadedData={e=>ready(e.currentTarget)} onTimeUpdate={e=>setTime(e.currentTarget.currentTime)} onSeeked={draw} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setError('Cannot open this file. Choose another video or restore Fern.')}/>
@@ -128,7 +153,8 @@ export default function Opening(){
         </fieldset>
         <small>720 × 1280 · Processed on this device. Keep this tab open during export.</small>
         {error?<p role="alert">{error}</p>:duration>0&&invalid?<p role="status">Enter a caption and set its end after its start, within the video.</p>:null}
-        {busy?<div role="status">Rendering {Math.round(time/duration*100)}% <progress max={duration} value={time}/></div>:result?<><a className="contact-send" href={result} download={'opening.'+format}>Download {format.toUpperCase()}</a><a href="/contact/">How did your opening turn out? Send feedback</a></>:<button type="button" className="contact-send" disabled={!duration||invalid} onClick={record}>Export free</button>}
+        {busy?<div role="status">Rendering {Math.round(time/duration*100)}% <progress max={duration} value={time}/></div>:result&&!edited?<><a className="contact-send" href={result} download={'opening.'+format}>Download {format.toUpperCase()}</a><a href="/contact/">How did your opening turn out? Send feedback</a></>:<button type="button" className="contact-send" disabled={!duration||invalid} onClick={record}>Export free</button>}
+        {result&&edited&&<a href={result} download={'opening.'+format}>Download previous {format.toUpperCase()}</a>}
       </div>
     </div>
   </section>;

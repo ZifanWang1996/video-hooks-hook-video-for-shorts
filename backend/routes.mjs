@@ -1,3 +1,4 @@
+import { recordEvent } from './events.mjs';
 import { contact } from './contact.mjs';
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -8,6 +9,7 @@ export function api(request, env) {
   const navigate = request.headers.get('accept')?.includes('text/html');
   const back = (path) => Response.redirect(new URL(path, url), 302);
   switch (route) {
+    case 'POST /api/_site/events': return recordEvent(request, env, url);
     case 'POST /api/_site/contact': return contact(request, env, url);
     case 'GET /api/auth/config': return json({ sign_in_ready: false });
     case 'GET /api/auth/google/start': return navigate ? back('/') : error('google_auth_not_configured', 409);
