@@ -1,0 +1,16 @@
+{
+  "name": "Video Hooks",
+  "short_name": "Video Hooks",
+  "description": "Find a real opening clip, preview the vertical crop, and download the same MP4 for your edit.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f1f6f4",
+  "theme_color": "#f1f6f4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

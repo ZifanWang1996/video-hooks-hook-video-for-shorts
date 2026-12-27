@@ -1,0 +1,93 @@
+{
+  "title": "Video Hooks: Pricing for Clip Packs",
+  "description": "Compare free library access and two subscriptions for hand-picked themed clip packs, with monthly and annual billing.",
+  "h1": "Video Hooks Pricing",
+  "heroText": "Use the free library to find a single opener, or subscribe for themed selections you can draw from across several edits.",
+  "ctas": [
+    {
+      "label": "Browse the free library",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Monthly or yearly billing.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Search the library, compare original and cropped playback, and download the previewed vertical clip."
+        },
+        {
+          "title": "Clip Packs",
+          "body": "Recommended for occasional themed edits. $9 a month."
+        },
+        {
+          "title": "Clip Packs (yearly)",
+          "body": "$7.50 a month, billed $90 a year. Save about 17%."
+        },
+        {
+          "title": "Clip Packs Plus",
+          "body": "For editors who publish themed edits more often. $15 a month."
+        },
+        {
+          "title": "Clip Packs Plus (yearly)",
+          "body": "$12.50 a month, billed $150 a year. Save about 17%."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare access",
+      "body": "",
+      "table": {
+        "caption": "Themed packs by plan (same allowance with monthly or annual billing)",
+        "columns": [
+          "Feature",
+          "Free",
+          "Clip Packs",
+          "Clip Packs Plus"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Hand-picked themed packs",
+              "Not included",
+              "2 packs per month, 3 clips per pack",
+              "6 packs per month, 3 clips per pack"
+            ],
+            "recordKey": "themed-collections",
+            "observedAt": "2026-12-04T10:21:10.220Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-04T10:21:10.220Z"
+      }
+    },
+    {
+      "id": "checkout-note",
+      "title": "Before you subscribe",
+      "body": "See the total before you pay."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "You pay at checkout. Your subscription renews at the start of each billing period."
+    },
+    {
+      "question": "Can I stop renewal?",
+      "answer": "Yes. Cancel before your next billing date to avoid another charge."
+    },
+    {
+      "question": "How do I request a refund?",
+      "answer": "Follow the [refund request instructions](/refunds/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/pricing/"
+  }
+}
