@@ -35,7 +35,7 @@ export default function ClipLibrary({t}:{t:Strings}) {
   }
   const {matches,related} = findClips(query,action);
   const clip = clips.find(c=>c.id===selected);
-  const tiles = (items:typeof clips, exact:boolean) => <div className="clip-tiles">{items.map(c=><button key={c.id} className="clip-tile" type="button" data-clip={exact?c.id:undefined} aria-pressed={c.id===selected} onClick={()=>update(query,action,c.id)}><img src={c.poster} alt="" width={90} height={160}/><span>{c.title}<small>{c.seconds.toFixed(2)} s</small></span></button>)}</div>;
+  const tiles = (items:typeof clips, exact:boolean) => <div className="clip-tiles">{items.map(c=><button key={c.id} className="clip-tile" type="button" data-clip={exact?c.id:undefined} aria-pressed={c.id===selected} onClick={()=>update(query,action,c.id)}><img src={c.poster} alt="" width={90} height={160}/><span>{c.id===selected?'✓ ':''}{c.title}<small>{c.seconds.toFixed(2)} s</small></span></button>)}</div>;
   return <section id="tool" className="clip-tool" aria-label={t.title} data-capability="clip-library" data-operation="search" data-tool="clip-library" data-tool-id="clip-library" data-state={matches.length?'result':'error'}>
     <form className="clip-filters" onSubmit={e=>{e.preventDefault();update(query,action);}}>
       <label htmlFor="query">{t.search}<input ref={search} id="query" name="query" data-tool-input="query" type="search" placeholder={t.placeholder} value={query} onChange={e=>update(e.target.value,action)}/></label>
@@ -52,7 +52,7 @@ export default function ClipLibrary({t}:{t:Strings}) {
 
 function Preview({clip,t}:{clip:typeof clips[number],t:Strings}) {
   const media = useRef<Partial<Record<Track,HTMLVideoElement>>>({});
-  const current = useRef<Track>('original');
+
   const sequence = useRef(false);
   const resume = useRef(false);
   const [paired,setPaired] = useState(false);
@@ -60,26 +60,26 @@ function Preview({clip,t}:{clip:typeof clips[number],t:Strings}) {
   const [notice,setNotice] = useState('');
   const [buffer,setBuffer] = useState<Partial<Record<Track,number>>>({});
   const phase = (track:Track,value:string) => setState(p=>({...p,[track]:value}));
-  function stop() {sequence.current=false;setPaired(false);}
+  function stop() {sequence.current=false;setPaired(false);for(const v of Object.values(media.current))v.pause();}
   function play(track:Track) {
-    current.current=track;phase(track,'loading');
+    phase(track,'loading');
     void media.current[track]?.play().catch(error=>{if(error?.name!=='AbortError'){phase(track,'error');stop();}});
   }
   function toggle() {
-    if(sequence.current){stop();resume.current=true;media.current[current.current]?.pause();phase(current.current,'paused');return;}
-    if(!resume.current){for(const video of Object.values(media.current)) video.currentTime=0;current.current='original';}
-    sequence.current=true;setPaired(true);play(current.current);
+    if(sequence.current){stop();resume.current=true;return;}
+    if(!resume.current){for(const video of Object.values(media.current)) video.currentTime=0;}
+    sequence.current=true;setPaired(true);play('original');play('crop');
   }
   return <div className="clip-preview">
     <div className="clip-frames">{tracks.map(track=><figure key={track}>
       <figcaption>{t[track]}</figcaption>
-      <video ref={node=>{if(node) media.current[track]=node;else delete media.current[track];}} src={clip[track]} poster={track==='crop'?clip.poster:undefined} controls playsInline preload="none" aria-label={t[track]} data-preview={track} data-state={state[track]}
-        onPlay={()=>{if(sequence.current&&current.current!==track){resume.current=false;stop();}media.current[track==='original'?'crop':'original']?.pause();}}
+      <video ref={node=>{if(node) media.current[track]=node;else delete media.current[track];}} src={clip[track]} poster={track==='crop'?clip.poster:undefined} muted={track==='crop'} controls playsInline preload="none" aria-label={t[track]} data-preview={track} data-state={state[track]}
+        onPlay={()=>{if(!sequence.current)media.current[track==='original'?'crop':'original']?.pause();}}
         onPlaying={()=>phase(track,'playing')}
-        onPause={e=>{phase(track,'paused');if(!e.currentTarget.ended&&sequence.current&&current.current===track){resume.current=true;stop();}}}
+        onPause={e=>{phase(track,'paused');if(!e.currentTarget.ended&&sequence.current){resume.current=true;stop();}}}
         onWaiting={e=>{if(!e.currentTarget.paused)phase(track,'loading');}}
         onProgress={e=>{const v=e.currentTarget;if(v.buffered.length&&Number.isFinite(v.duration)&&v.duration>0){const value=Math.min(1,v.buffered.end(v.buffered.length-1)/v.duration);setBuffer(p=>({...p,[track]:value}));}}}
-        onEnded={()=>{phase(track,'paused');if(sequence.current&&track==='original')play('crop');else{resume.current=false;stop();}}}
+        onEnded={()=>{phase(track,'paused');resume.current=false;stop();}}
         onError={()=>{phase(track,'error');stop();}}/>
       {state[track]==='loading'&&<div role="status"><p>{t.loading}</p><progress max={1} value={buffer[track]} aria-label={t.loading}/></div>}
       {state[track]==='error'&&<div><p role="status">{t.error}</p><button type="button" onClick={()=>{media.current[track]?.load();play(track);}}>{t.retry}</button></div>}

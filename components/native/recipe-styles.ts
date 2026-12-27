@@ -31,4 +31,14 @@ export const recipeStyles = baseRecipe + `
 .clip-tile[aria-pressed="true"]:focus-visible{box-shadow:inset 0 0 0 1px #0e302a,0 0 0 5px #f1f6f4}
 .clip-filters select{appearance:none;padding-inline-end:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%230e302a' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
 .tool-reading{padding-block:56px;display:grid;gap:48px}.tool-reading article{display:grid;gap:48px}.tool-reading p{max-width:74ch}.tool-reading summary{cursor:pointer;padding-block:12px}.tool-reading a{display:inline-block;min-height:24px}
+
+.opening-screen{align-items:center;justify-content:center;background:#0e302a;color:white;border-radius:8px;padding:12px}
+.opening-screen canvas{height:min(48svh,440px,130cqi);width:auto;aspect-ratio:9/16;border-radius:4px}
+.opening-screen button,.opening-fields button:not(.contact-send){background:white;color:#0e302a;border:1px solid var(--edge);border-radius:6px;cursor:pointer;font:inherit;padding:8px 16px}
+.opening-fields{color:#102820;justify-content:center}
+.opening-fields fieldset,.opening-fields label{display:grid;gap:var(--space-xs);min-inline-size:0;font-weight:600}
+.opening-fields fieldset{border:none;padding:0}
+.opening-fields input,.opening-fields select{min-inline-size:0;background:white;color:#0e302a;padding:10px;font:inherit;font-weight:400;border:1px solid #69817a;border-radius:6px}
+.opening-times{display:flex;gap:var(--space-xs)}.opening-times label{flex:1}
+.opening-fields .contact-send{text-align:center;color:white;text-decoration:none}
 `;

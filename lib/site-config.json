@@ -1024,14 +1024,16 @@
     }
   ],
   "footerNote": "Video Hooks is an independent clip library run by its owner.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in"
-    ]
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-55TPJM22NZ"
   },
