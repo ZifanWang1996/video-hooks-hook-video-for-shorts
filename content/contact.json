@@ -1,0 +1,39 @@
+{
+  "title": "Video Hooks: Contact",
+  "description": "Report a playback or download issue, correct a clip credit or ask about your subscription.",
+  "h1": "Contact Video Hooks",
+  "heroText": "Use the form below to tell us what happened. Include a reply address so the owner can follow up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "clip-support",
+      "title": "Playback and credits",
+      "body": "",
+      "items": [
+        {
+          "title": "Playback or download problem",
+          "body": "Share the clip title, browser, what you expected, and what happened. If playback stops early, give the timestamp and expected clip duration if you know it."
+        },
+        {
+          "title": "Source credit correction",
+          "body": "Send the clip title, the original source link and the credit you believe should appear."
+        }
+      ]
+    },
+    {
+      "id": "account-support",
+      "title": "Orders and privacy",
+      "body": "For subscription questions, include your order reference, not your payment details. For a [privacy request](/privacy/), tell us which message or order it concerns."
+    },
+    {
+      "id": "other-editors",
+      "title": "Other editing apps",
+      "body": "We can investigate files from this library. For problems with another app’s editing tools, contact that app’s support."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://site.example/contact/"
+  }
+}

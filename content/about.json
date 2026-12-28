@@ -1,0 +1,63 @@
+{
+  "title": "About Video Hooks: The Clip Library",
+  "description": "Find out how opening clips are selected and how to request a source credit correction.",
+  "h1": "About Video Hooks",
+  "heroText": "Video Hooks is a library for short-form editors looking for a first shot that fits the video they’re making. Find real footage by action, check the vertical crop and download the shot free, without signing up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-a-video-hook",
+      "title": "What is a video hook?",
+      "body": "A video hook is the opening moment that gives someone a reason to keep watching. It can be a spoken question, a surprising image, a change in motion or a glimpse of the result. A visual hook should lead naturally into what the rest of the video actually delivers. Video Hooks focuses on opening footage rather than scripts or finished videos.",
+      "items": [
+        {
+          "title": "Reveal a change",
+          "body": "A fern unfurling shows a visible transformation. Use a moment like this before a tutorial or a before-and-after sequence when change is the point of the story."
+        },
+        {
+          "title": "Open with motion",
+          "body": "An aurora moving across the night sky creates a sense of movement. Pick motion that complements your next shot rather than using an unrelated spectacle simply to attract attention."
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "title": "How clips are chosen",
+      "body": "Clips are selected by hand for a clear opening action. A visible gesture can give an editor a cut point into the next shot. We look for movement that can be understood without a long explanation, a subject that remains readable in a narrow frame, and clear source information. A suggested cut is an editorial starting point, not a guarantee of viewer retention."
+    },
+    {
+      "id": "preview-method",
+      "title": "How previews work",
+      "body": "Search matches your words or chosen action to clips in the library. Compare original playback with the crop preview in your browser to check vertical framing.",
+      "items": [
+        {
+          "title": "What you get",
+          "body": "The MP4 download matches the fixed 9:16 preview. The tool does not assemble your finished edit."
+        },
+        {
+          "title": "Make the hook fit your edit",
+          "body": "Choose an action in the library, select a clip and compare the original with the vertical preview. Watch until the action is clear, then download the MP4 and trim it in your own editor. Check that your next shot answers the curiosity created by the opening. See [the guide to hooks for Shorts](/hook-video-for-shorts/) for more on choosing a cut point."
+        },
+        {
+          "title": "Free footage, not generated video",
+          "body": "Single clips are free to download without an account or watermark. The library contains existing footage rather than generating new clips from prompts. Your own editing footage stays in your editor."
+        }
+      ]
+    },
+    {
+      "id": "owner-and-credits",
+      "title": "Ownership and credits",
+      "body": "Video Hooks is an independent site run by its owner. Check the source credit on [a library clip](/) or [request a correction](/contact/) with the clip title and original source link. Each clip has a source link and license information. Check the original source terms before reuse, especially for client work."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Video Hooks",
+    "url": "https://site.example/about/",
+    "author": {
+      "@type": "Organization",
+      "name": "Video Hooks"
+    }
+  }
+}
